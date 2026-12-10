@@ -1,1 +1,246 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách bảo mật – CHD Studio</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+    .updated {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--gold);
+      color: #111827;
+    }
+    h1 {
+      font-size: 1.55rem;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin: 24px 0 8px;
+      color: var(--gold);
+    }
+    p, li {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    li { margin-bottom: 6px; }
+    .callout {
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <div class="brand">CHD STUDIO</div>
+        <div class="updated" id="updatedText">Cập nhật lần cuối: 10/12/2026</div>
+      </div>
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button id="btnVi" class="active" type="button" onclick="setLang('vi')">Tiếng Việt</button>
+        <button id="btnEn" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <!-- VIETNAMESE -->
+    <section id="contentVi">
+      <h1>Chính sách bảo mật – CHD Studio</h1>
+      <p>
+        Chính sách này giải thích cách ứng dụng Android <strong>CHD Studio</strong> (do <strong>Châu Hiền Đạt</strong> phát triển) thu thập, xử lý và bảo vệ thông tin khi bạn sử dụng ứng dụng.
+      </p>
+
+      <h2>1. Thông tin chúng tôi thu thập</h2>
+      <p>CHD Studio chỉ thu thập dữ liệu kỹ thuật tối thiểu để quản lý thời gian dùng thử và xác thực bản quyền:</p>
+      <ul>
+        <li><strong>Mã định danh thiết bị đã băm một chiều (Device Fingerprint):</strong> Được tạo bằng hàm băm SHA-256 trên thiết bị để xác định trạng thái dùng thử 2 giờ và gắn kết mã bản quyền (License Key) với đúng thiết bị.</li>
+        <li><strong>Thông tin phiên bản ứng dụng &amp; trạng thái kích hoạt:</strong> Dùng để kiểm tra tính tương thích, ngăn lạm dụng truy cập (rate limiting) và hỗ trợ kỹ thuật khi khách hàng yêu cầu chuyển máy.</li>
+      </ul>
+      <p>Chúng tôi không yêu cầu bạn tạo tài khoản bằng số điện thoại, danh bạ hay vị trí GPS.</p>
+
+      <h2>2. Xử lý video và khóa API của người dùng</h2>
+      <div class="callout">
+        Video bạn chọn được xử lý trực tiếp trên điện thoại của bạn. Máy chủ bản quyền của CHD Studio không thu thập, không tải lên và không lưu trữ video cá nhân của người dùng.
+      </div>
+      <ul>
+        <li>Nếu bạn tự cấu hình khóa API dịch thuật (như Google Gemini API hoặc Claude API), khóa này được mã hóa lưu trữ cục bộ bằng <strong>Android Keystore</strong> trên thiết bị và chỉ được gửi trực tiếp tới nhà cung cấp AI tương ứng khi bạn thực hiện thao tác dịch phụ đề.</li>
+        <li>Các dữ liệu văn bản phụ đề hoặc giọng đọc gửi tới dịch vụ AI/TTS tuân theo chính sách bảo mật của nhà cung cấp dịch vụ đó.</li>
+      </ul>
+
+      <h2>3. Quyền truy cập trên thiết bị Android</h2>
+      <ul>
+        <li><strong>Bộ nhớ / Phương tiện (Media &amp; Storage):</strong> Để nạp video nguồn từ máy và lưu tệp video thành phẩm (.MP4) vào thư viện của bạn.</li>
+        <li><strong>Kết nối Internet:</strong> Để xác thực trạng thái dùng thử/bản quyền, gọi dịch vụ dịch phụ đề và tổng hợp giọng lồng tiếng.</li>
+        <li><strong>Dịch vụ chạy nền (Foreground Service) &amp; Thông báo:</strong> Để duy trì quá trình xử lý và xuất video ổn định mà không bị hệ điều hành ngắt giữa chừng.</li>
+      </ul>
+
+      <h2>4. Lưu trữ, bảo mật và chia sẻ dữ liệu</h2>
+      <ul>
+        <li>Mọi kết nối giữa ứng dụng và máy chủ bản quyền đều được mã hóa qua giao thức <strong>HTTPS</strong> và xác thực bằng chữ ký số <strong>Ed25519</strong>.</li>
+        <li>Chúng tôi không bán, cho thuê hoặc chia sẻ dữ liệu thiết bị của người dùng cho bên thứ ba vì mục đích quảng cáo.</li>
+        <li>Bạn có thể yêu cầu xóa bản ghi mã định danh thiết bị hoặc hủy liên kết bản quyền bất cứ lúc nào bằng cách gửi email tới địa chỉ hỗ trợ bên dưới.</li>
+      </ul>
+
+      <h2>5. Quyền riêng tư của trẻ em</h2>
+      <p>Ứng dụng là công cụ chỉnh sửa video và không cố ý thu thập dữ liệu cá nhân của trẻ em dưới 13 tuổi.</p>
+
+      <h2>6. Thay đổi chính sách &amp; Liên hệ</h2>
+      <p>Khi có cập nhật chính sách, ngày cập nhật ở đầu trang sẽ được điều chỉnh tương ứng. Mọi câu hỏi về quyền riêng tư hoặc yêu cầu hỗ trợ kỹ thuật, vui lòng liên hệ:</p>
+      <ul>
+        <li><strong>Nhà phát triển:</strong> Châu Hiền Đạt (CHD Studio)</li>
+        <li><strong>Email hỗ trợ:</strong> <a href="mailto:hiendat211@gmail.com">hiendat211@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <!-- ENGLISH -->
+    <section id="contentEn" class="hidden">
+      <h1>Privacy Policy – CHD Studio</h1>
+      <p>
+        This Privacy Policy explains how the <strong>CHD Studio</strong> Android application (developed by <strong>Chau Hien Dat</strong>) collects, processes, and protects information when you use the app.
+      </p>
+
+      <h2>1. Information We Collect</h2>
+      <p>CHD Studio collects only the minimal technical data required for trial management and software licensing:</p>
+      <ul>
+        <li><strong>One-way Hashed Device Fingerprint:</strong> A SHA-256 hash generated locally on your device to track the 2-hour trial period and bind a purchased License Key to your device.</li>
+        <li><strong>App Version &amp; License Status:</strong> Used for compatibility checks, anti-abuse rate limiting, and assisting users with device transfers upon request.</li>
+      </ul>
+      <p>We do not collect phone numbers, contacts, precise location, or require personal account registration.</p>
+
+      <h2>2. Video Processing &amp; User-Provided API Keys</h2>
+      <div class="callout">
+        Your selected videos are processed locally on your device. CHD Studio's licensing server does not upload, view, or store your personal video files.
+      </div>
+      <ul>
+        <li>If you provide your own AI translation API key (such as Google Gemini API or Claude API), it is stored locally on your device encrypted via <strong>Android Keystore</strong> and transmitted only to the selected AI provider when you initiate translation.</li>
+        <li>Subtitle text or audio requests sent to third-party AI/TTS providers are governed by those providers' respective privacy policies.</li>
+      </ul>
+
+      <h2>3. Android Permissions</h2>
+      <ul>
+        <li><strong>Media &amp; Storage:</strong> To import source videos from your device and save exported .MP4 videos.</li>
+        <li><strong>Internet Access:</strong> To verify trial/license status and access AI translation and voice synthesis services.</li>
+        <li><strong>Foreground Service &amp; Notifications:</strong> To keep video dubbing and exporting running reliably without interruption.</li>
+      </ul>
+
+      <h2>4. Data Security, Retention &amp; Deletion</h2>
+      <ul>
+        <li>All communications with the licensing server are encrypted via <strong>HTTPS</strong> and verified using <strong>Ed25519</strong> cryptographic signatures.</li>
+        <li>We do not sell, rent, or share user data with third parties for advertising purposes.</li>
+        <li>You may request deletion of your device fingerprint record or license unbinding at any time by contacting us via email.</li>
+      </ul>
+
+      <h2>5. Children's Privacy</h2>
+      <p>CHD Studio is a video editing utility and does not knowingly collect personal information from children under 13.</p>
+
+      <h2>6. Updates &amp; Contact Us</h2>
+      <p>We may update this Privacy Policy from time to time. Any changes will be reflected by the "Last updated" date above. For privacy inquiries or support requests, please contact:</p>
+      <ul>
+        <li><strong>Developer:</strong> Chau Hien Dat (CHD Studio)</li>
+        <li><strong>Support Email:</strong> <a href="mailto: chauhiendat332@gmail.com">chauhiendat332@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 CHD Studio · Châu Hiền Đạt
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var isVi = lang === 'vi';
+      document.getElementById('contentVi').classList.toggle('hidden', !isVi);
+      document.getElementById('contentEn').classList.toggle('hidden', isVi);
+      document.getElementById('btnVi').classList.toggle('active', isVi);
+      document.getElementById('btnEn').classList.toggle('active', !isVi);
+      document.getElementById('updatedText').textContent = isVi
+        ? 'Cập nhật lần cuối: 10/12/2026'
+        : 'Last updated: December 10, 2026';
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
